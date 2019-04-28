@@ -39,3 +39,32 @@
 
 将标签进行one_hot编码 （0，1）表示无漂浮物 （1，0)表示有漂浮物
 
+
+## 2.神经网络模型的构建
+
+选择的LeNet-5神经网络模型，具体的构建为：
+
+CONV2D -> RELU -> MAXPOOL -> CONV2D -> RELU -> MAXPOOL -> FLATTEN -> FULLYCONNECTED
+
+### ① 卷积核的设计和初始化:
+
+   两个卷积核W1 W2 
+  
+   W1:[4,4,3,8] 8个3通道的4X4卷积核，初始化参数设置选择Xavier初始化
+   
+   W2:[2,2,8,16] 16个8通道的2X2卷积核，初始化参数设置选择为Xaiver初始化
+
+### ② 卷积层池化层的设计：
+ 
+  卷积层 Z1: 步长 stride为1，padding为SAME padding, padding 值为
+
+  池化层 P1: 步长 stride为8，池化窗口大小[8,8],padding为SAME padding, padding 值为0 
+
+  卷积层 Z2: 步长 stride为1，padding为SAME padding, padding 值为0
+
+  池化层 P2: 步长 stride为4，池化窗口大小[4,4],padding为SAME padding, padding 值为0 
+
+### ③ 误差最小化：
+
+  使用AdamOptimizer最小化误差，learning rate设为0.009
+
